@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最後防線｜遊戲企劃書</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101922;color:#192735;font:17px/1.8 "Microsoft JhengHei",system-ui,sans-serif}main,nav{width:min(940px,100%);margin:auto}nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:18px 4%;flex-wrap:wrap}a{color:#006476;text-underline-offset:.25em}nav a,button{font:inherit;font-size:15px;color:#ffca6a;background:none;border:0;cursor:pointer;padding:0}section{background:#fcfaf5;padding:6% 7%;margin-bottom:26px}header,footer{font:bold 13px/1.5 system-ui;letter-spacing:.09em;color:#526475}header{border-bottom:2px solid #263848;padding-bottom:15px}header b{color:#ad4517}footer{margin-top:34px;border-top:1px solid #bac4c7;padding-top:14px}h1,h2,h3{line-height:1.35;margin:1em 0 .45em}h1,h2{font-size:clamp(28px,5vw,42px);letter-spacing:.04em}h3{font-size:21px;color:#006476}p{margin:.5em 0 1em}img{display:block;width:100%;margin:24px 0 0}strong{color:#913914}aside{background:#f7ecd8;border-left:5px solid #d67529;padding:15px 20px;margin:20px 0}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:.94em}td,th{text-align:left;padding:10px;border-bottom:1px solid #c5cdd0;vertical-align:top}th{background:#203444;color:white}td:first-child{font-weight:bold;min-width:5em}small{color:#546677}.bar{display:inline-block;height:.6em;background:#c35923;width:var(--w);margin-left:10px}ol{padding-left:1.4em}li{margin:.5em 0}li::marker{font-weight:bold;color:#b64e1e}
+@media(max-width:600px){body{font-size:16px}section{padding:24px 5%}td,th{padding:7px 3px;font-size:14px}header,footer{font-size:11px}.bar{display:none}}
+@page{size:A4;margin:16mm}
+@media print{nav{display:none}body{background:white;font-size:11pt;line-height:1.64}section{margin:0;padding:0;background:white;break-after:page}section:last-child{break-after:auto}h1,h2{font-size:25pt}h3{font-size:14pt}table{font-size:10.5pt}td,th{padding:7px}th{background:white;color:#192735;border-top:2px solid}img{max-height:90mm;object-fit:cover}footer{margin-top:18px}aside{padding:8px 15px}.bar{print-color-adjust:exact}a{color:inherit}}
+</style></head><body>
+<nav><a href="./">◀ 直接遊玩</a><a href="#waves">波次設計</a><a href="#economy">資源配置</a><button onclick="window.print()">列印 / 另存 PDF</button></nav>
+<main><section id="concept"><header><b>LAST STAND　/　遊戲企劃書</b><span>企劃概要</span></header>
+<img src="cover.png" alt="夕陽下，守軍面對巨型機甲與空中編隊的遊戲主視覺">
+<h1>最後防線</h1>
+<p><b>單人第一人稱射擊 × 即時建造 × 波次生存</b>　｜　電腦網頁版</p>
+<aside>開戰前只剩 20 秒。你有 120 點，可以架兩座砲台，也可以帶著霰彈槍和兩面牆上場。當第一架飛行機甲越過牆頂，你會希望自己留下哪一條退路？</aside>
+<h3>企劃主張</h3>
+<p>玩家在日落時分的前哨站抵擋機甲。每局的掩體位置都不同，玩家既要親自瞄準射擊，也要規劃敵人接近自己的路線。勝負取決於守軍本人能否活下來，因此即使防線被突破，仍能轉移陣地再戰。</p>
+<h3>目標玩家與體驗</h3>
+<p>面向喜歡單人射擊、塔防布局與短局挑戰的鍵鼠玩家。初學者可以不限時練習蓋樓梯與架砲，熟悉後再挑戰五波通關。追求高分的玩家則能在無限模式反覆調整策略。</p>
+<p><a href="https://remu86.github.io/last-stand/">remu86.github.io/last-stand/</a>　·　免安裝，建議用電腦版 Chrome 或 Edge。</p>
+<footer><span>最後防線　 /　WEB EDITION</span><span>01　/　05</span></footer></section>
+<section id="loop"><header><b>LAST STAND　/　遊戲企劃書</b><span>核心玩法</span></header>
+<h2>從看懂地形到守住第五波</h2>
+<p>每局抽取 10 段固定場地牆，改變位置、尺寸和方向。中央、四個主要入口與通往商人的路線保留通行空間。牆位在同一局內保持不變，玩家可以沿用前一波觀察到的敵人動線。</p>
+<ol><li><b>偵察與準備。</b>按住 Tab 看戰況與雷達，找一條射線清楚、側面有掩護的路。按 B 放置建築，準備好即可按 Enter 迎戰。</li>
+<li><b>交戰與轉移。</b>用手槍處理遠處目標，近身時換刀。敵人包圍時按 Q 讓機甲停機，趁空檔換彈、拾取補給或短衝脫離。</li>
+<li><b>結算與強化。</b>擊退整波後，若本局還會繼續，從戰鬥、工程、生存各一張卡中選一張。可免費重抽一次。經驗升級另給建造點。</li>
+<li><b>修補與再戰。</b>找出上波被突破的位置。按 C 修理，或按 X 拆掉失去作用的建築，取回一半造價再改線。</li></ol>
+<h3>三種模式共用同一套操作</h3>
+<table><tr><th>模式</th><th>開局生命 / 點數</th><th>準備與結束條件</th></tr>
+<tr><td>新手演練</td><td>150 / 200</td><td>不限時準備，波間補滿生命與彈藥。擊退第五波獲勝。</td></tr>
+<tr><td>五波防守</td><td>100 / 120</td><td>每波準備 20 秒。消滅第五波頭目及所有隨行敵人獲勝。</td></tr>
+<tr><td>無限模式</td><td>100 / 120</td><td>每波準備 20 秒。每五波迎戰頭目，持續累積波次與分數。</td></tr></table>
+<aside><b>共同失敗條件</b>　玩家生命歸零即結束。建築損毀會改變地形和火力，但不會直接判負。重新開局會重抽牆位，本局改造與技能隨之重置。</aside>
+<footer><span>最後防線　 /　WEB EDITION</span><span>02　/　05</span></footer></section>
+<section id="waves"><header><b>LAST STAND　/　遊戲企劃書</b><span>敵人與關卡</span></header>
+<h2>五波攻勢，逐步改變站位</h2>
+<p>標準局共有 <strong>55 名敵人</strong>。前兩波讓玩家掌握射擊與移動，第三波起要求同時留意空中和地面，第五波再以範圍重擊迫使玩家離開掩體。</p>
+<table><tr><th>波次</th><th style="width:26%">敵人總數</th><th>敵軍組成與設計目的</th></tr>
+<tr><td>01</td><td>7<span class="bar" style="--w:30%"></span></td><td><b>7 一般</b><br>學習用牆縮小射界，瞄準機身弱點。</td></tr><tr><td>02</td><td>9<span class="bar" style="--w:38%"></span></td><td><b>6 一般、3 疾行</b><br>速度差會讓敵人前後分離，優先處理衝到近處的目標。</td></tr><tr><td>03</td><td>11<span class="bar" style="--w:46%"></span></td><td><b>4 一般、3 疾行、2 重裝、2 飛行</b><br>重裝吸收火力，飛行單位越牆。掩體上方也需要視野。</td></tr><tr><td>04</td><td>13<span class="bar" style="--w:54%"></span></td><td><b>5 一般、2 疾行、3 重裝、3 飛行</b><br>重裝和飛行數量增加，迫使玩家在防空與守路之間切換。</td></tr><tr><td>05</td><td>15<span class="bar" style="--w:62%"></span></td><td><b>5 一般、2 疾行、3 重裝、4 飛行、1 頭目</b><br>先清出閃避空間，避免被其他敵人堵在重擊範圍內。</td></tr></table>
+<h3>讓玩家看見危險，也留出反應時間</h3>
+<p>地面機甲尋路追擊，飛行機甲越過防線。遠程攻擊有可見彈道。頭目蓄力時以地面範圍圈提示落點，半血後進入狂暴。玩家可以短衝出圈，但短衝期間仍可能受傷。</p>
+<h3>無限模式的後段節奏</h3>
+<p>第六波起從 16 名敵人逐波遞增，單波上限 34 名，同場最多 16 名，其餘等待增援。疾行、空襲、重裝及混編輪替，頭目波過後最多回復 35 點生命，並補足彈藥與脈衝，讓玩家有機會重整防線。</p>
+<footer><span>最後防線　 /　WEB EDITION</span><span>03　/　05</span></footer></section>
+<section id="economy"><header><b>LAST STAND　/　遊戲企劃書</b><span>建造與成長</span></header>
+<h2>同一筆建造點，三種用途</h2>
+<p>擊殺、升級與回收物會增加可用資源。建築、商人和遠端補給共用建造點。每次消費都會影響下一波能採取的戰術。</p>
+<table><tr><th>入口</th><th>內容與基礎價格</th><th>選擇時機</th></tr>
+<tr><td>B 建造</td><td>牆 20、地板 35、減速裝置 40、樓梯 45、自動砲台 55。</td><td>長期改變路線與射界。樓梯配上地板可搭高台，仍要注意飛行敵人。</td></tr>
+<tr><td>M 補給</td><td>彈藥箱 20、醫療包 25、脈衝電池 30、維修無人機 35。單波支援每項 30。</td><td>準備期間可隨地使用。緊急醫療、備援脈衝和開場火力每波限選一項。</td></tr>
+<tr><td>E 商人</td><td>步槍 60、霰彈槍 80。單項改造三級依序 30、55、85。另售背心、護腿和電容。</td><td>走到商人 5 公尺內且視線暢通即可交易。改造只作用於指定武器，維持到本局結束。</td></tr></table>
+<h3>兩種開局的代價</h3>
+<p><b>雙砲交叉火力</b>　55 × 2 ＝ 110，剩 10 點。把兩座砲台分放在轉角兩側，自己持手槍補漏。代價是當下買不起醫療包，得靠走位保血。</p>
+<p><b>近距離截擊</b>　80 ＋ 20 × 2 ＝ 120。用兩面牆做出狹窄入口，讓霰彈槍在短距離命中更多彈丸。子彈用完就切回手槍，避免把自己困在死角。</p>
+<h3>技能怎麼改變武器用法</h3>
+<p>手槍備彈無限，戰術刀不耗彈。步槍起始 24 ＋ 72 發，霰彈槍 6 ＋ 18 發。選「弱點校準」與「精準回收」能以精準射擊換取續航。選「電磁過載」與「近戰急救」，則可趁 Q 停機窗口近身擊殺回血。</p>
+<footer><span>最後防線　 /　WEB EDITION</span><span>04　/　05</span></footer></section>
+<section id="test"><header><b>LAST STAND　/　遊戲企劃書</b><span>表現與驗收</span></header>
+<h2>戰鬥中只留下當下要看的資訊</h2>
+<h3>視覺與操作回饋</h3>
+<p>以橘色落日襯托低多邊形的深色機甲。橘色用於倒數和警示，青色標示補給，綠色預覽代表可以放置。中央留給準心和敵人動作。生命、經驗與彈藥放在下緣，雷達和詳細戰況按住 Tab 才展開。</p>
+<p>玩家的射線與敵方慢速彈道提供方向線索，命中時以傷害數字和音效回饋。商人房間的插畫可互動，隨機顯示留言，作為兩波之間的探索細節。</p>
+<h3>製作與發行現況</h3>
+<p>Unity 6.7 LTS、URP、C# 與 Input System。公開版透過 GitHub Pages 提供 WebGL 遊玩，首次載入約 49 MB。無限模式紀錄存於瀏覽器，清除網站資料可能使紀錄消失。建議用獨立桌面瀏覽器，內嵌視窗可能限制滑鼠鎖定。</p>
+<h3>下一版驗收計畫</h3>
+<small>以下是建議的測試目標，尚未取得實測結果。</small>
+<table><tr><th>優先項目</th><th>測試方式</th><th>通過標準</th></tr>
+<tr><td>新手引導</td><td>邀請 5 名首次遊玩的玩家自行開始演練。</td><td>至少 4 人能在 2 分鐘內蓋出砲台並開始第一波。</td></tr>
+<tr><td>建築碰撞</td><td>測試 20 組牆位，逐一檢查商人路線、樓梯與二樓平台。</td><td>沒有封死商人入口、穿牆或地面近戰隔樓命中的案例。</td></tr>
+<tr><td>網頁相容</td><td>Chrome、Edge 分別測試進場、Esc、切換分頁、回場與重開。</td><td>連續操作 3 輪均可恢復視角，且無阻斷遊玩的錯誤。</td></tr></table>
+<p><a href="./">進入遊戲</a>　·　<a href="licenses.txt">素材與字型授權</a>　·　<a href="https://github.com/remu86/remu86.github.io/tree/main/last-stand">GitHub 發布檔案</a></p>
+<footer><span>最後防線　 /　WEB EDITION</span><span>05　/　05</span></footer></section>
+</main></body></html>
