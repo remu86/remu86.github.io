@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>最後防線 · LAST STAND</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111a;color:#f8f6ed;font:16px system-ui,"Microsoft JhengHei",sans-serif;overflow:hidden}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;border:none;outline:none}
+main{display:grid;place-items:center;background:linear-gradient(175deg,#111e34,#955651 45%,#ef955c 65%,#172232 65%)}
+main:before,main:after{content:"";position:absolute;inset:0;background:#283041;clip-path:polygon(0 34%,14% 50%,20% 44%,45% 70%,65% 53%,72% 57%,89% 35%,100% 49%,100% 100%,0 100%)}
+main:after{background:#0a121e;clip-path:polygon(0 53%,17% 63%,18% 56%,24% 56%,24% 62%,40% 66%,70% 65%,78% 58%,78% 48%,81% 48%,81% 57%,100% 46%,100% 100%,0 100%)}
+section{z-index:1;width:min(80vw,410px);text-align:center;padding-top:10vh;text-shadow:0 2px 12px #1a1729}
+h1{font-size:clamp(34px,9vw,78px);letter-spacing:.12em;margin:0 -.12em 0 0}
+small{letter-spacing:.45em;font-weight:bold}footer{margin-top:19vh;display:flex;justify-content:space-between;font-size:14px}
+div{height:4px;background:#344150;margin:14px 0 20px}i{height:100%;width:0;display:block;background:#ffb550;transition:width .3s}
+a,p{font-size:13px;color:#b9cbda}button{background:#ffb550;color:#151b22;border:0;padding:10px 24px;cursor:pointer}
+</style></head>
+<body><canvas id="game" tabindex="-1" aria-label="最後防線"></canvas>
+<main><section><h1>最後防線</h1><small>LAST STAND</small>
+<footer><span>正在載入戰場</span><b>0%</b></footer><div><i></i></div>
+<p>建議使用電腦、鍵盤和滑鼠遊玩</p>
+<button hidden onclick="location.reload()">重新載入</button>
+<a href="licenses.txt" target="_blank" rel="noopener">素材授權</a></section></main>
+<script src="Build/LastStand.loader.js"></script>
+<script>
+const el=s=>document.querySelector(s),canvas=el('canvas');
+canvas.oncontextmenu=e=>e.preventDefault();
+function progress(n){el('i').style.width=el('b').textContent=Math.floor(n*100)+'%'}
+async function boot(){
+ if(!window.WebGL2RenderingContext||!window.WebAssembly)throw Error('請使用支援 WebGL 2 的瀏覽器');
+ const files=[{"key":"dataUrl","bytes":38462649,"paths":["Build/LastStand.data.unityweb.00","Build/LastStand.data.unityweb.01","Build/LastStand.data.unityweb.02","Build/LastStand.data.unityweb.03","Build/LastStand.data.unityweb.04","Build/LastStand.data.unityweb.05","Build/LastStand.data.unityweb.06","Build/LastStand.data.unityweb.07","Build/LastStand.data.unityweb.08"],"type":"application/octet-stream"},{"key":"frameworkUrl","bytes":76907,"paths":["Build/LastStand.framework.js.unityweb"],"type":"text/javascript"},{"key":"codeUrl","bytes":10751265,"paths":["Build/LastStand.wasm.unityweb.00","Build/LastStand.wasm.unityweb.01","Build/LastStand.wasm.unityweb.02"],"type":"application/wasm"}];
+ const queue=[],urls=[],cfg={"companyName":"DefaultCompany","productName":"GDD_Survival_Prototype","productVersion":"0.1.0","streamingAssetsUrl":"StreamingAssets","autoSyncPersistentDataPath":true};
+ let done=0,total=0;
+ for(const file of files){
+   total+=file.bytes;
+   file.parts=[];
+   file.paths.forEach((path,i)=>queue.push(async()=>{
+     for(let attempt=0;;attempt++){
+       try{
+         const r=await fetch(path,{cache:attempt?'reload':'default'});
+         if(!r.ok)throw Error(path+' '+r.status);
+         const buf=await r.arrayBuffer();
+         if(buf.byteLength!==Math.min(4500000,file.bytes-i*4500000))throw Error('Incomplete '+path);
+         file.parts[i]=buf;done+=buf.byteLength;progress(.8*done/total);break;
+       }catch(e){if(attempt===2)throw e;await new Promise(resolve=>setTimeout(resolve,1200))}
+     }
+   }));
+ }
+ await Promise.all(Array.from({length:5},async()=>{while(queue.length)await queue.shift()()}));
+ el('span').textContent='正在啟動遊戲';
+ for(const f of files){
+   let blob=new Blob(f.parts,{type:'application/octet-stream'});
+   if(window.DecompressionStream && new Uint8Array(f.parts[0])[0]===31){
+     const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'));
+     blob=(await new Response(stream).blob()).slice(0,undefined,f.type);
+   }
+   f.parts=null;
+   cfg[f.key]=URL.createObjectURL(blob);urls.push(cfg[f.key]);
+ }
+ cfg.devicePixelRatio=Math.min(window.devicePixelRatio||1,1.5);
+ await createUnityInstance(canvas,cfg,p=>progress(.8+.2*p));
+ el('main').remove();canvas.focus();urls.forEach(u=>URL.revokeObjectURL(u));
+}
+boot().catch(e=>{console.error(e);el('span').textContent='載入失敗，請重試';el('p').textContent='請確認網路及瀏覽器的 WebGL 2 硬體加速已開啟';el('button').hidden=false});
+</script></body></html>
