@@ -24,6 +24,24 @@ a,p{font-size:13px;color:#b9cbda}button{background:#ffb550;color:#151b22;border:
 <script>
 const el=s=>document.querySelector(s),canvas=el('canvas');
 canvas.oncontextmenu=e=>e.preventDefault();
+const lock=canvas.requestPointerLock?.bind(canvas);
+const tip=document.createElement('aside');
+tip.style.cssText='position:fixed;top:14%;left:50%;transform:translateX(-50%);padding:10px 15px;background:#101926ed;color:white;font-size:14px;pointer-events:none;text-align:center';
+tip.textContent='請再點一下遊戲畫面鎖定滑鼠。若仍無法操作，請用電腦版 Chrome 或 Edge 直接開啟網址。';
+let timer;
+function lockDenied(){
+ if(document.pointerLockElement===canvas)return;
+ document.body.append(tip);
+ clearTimeout(timer);timer=setTimeout(()=>tip.remove(),6500);
+}
+document.addEventListener('pointerlockchange',()=>tip.remove());
+document.addEventListener('pointerlockerror',lockDenied);
+if(lock)canvas.requestPointerLock=(...args)=>{
+ try{
+   const result=lock(...args);
+   return result?.catch(lockDenied);
+ }catch(e){lockDenied()}
+};
 function progress(n){el('i').style.width=el('b').textContent=Math.floor(n*100)+'%'}
 async function boot(){
  if(!window.WebGL2RenderingContext||!window.WebAssembly)throw Error('請使用支援 WebGL 2 的瀏覽器');
